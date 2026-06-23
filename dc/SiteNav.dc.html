@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  .nv-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .nv-links{display:flex}
+  .nv-cta{display:inline-block;margin-left:8px}
+  .nv-toggle{display:none;margin-left:10px}
+  @media(max-width:1200px){.nv-links{display:none}.nv-toggle{display:inline-flex}.nv-cta{margin-left:auto}}
+  @media(max-width:520px){.nv-cta{display:none}.nv-toggle{margin-left:auto}}
+</style>
+</helmet>
+<header style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(110,63,243,.10);font-family:Nunito,sans-serif">
+  <div class="nv-wrap" style="display:flex;align-items:center;gap:18px;height:74px">
+    <a href="AI%20Sakhi%20Home.dc.html" style="display:flex;align-items:center;gap:11px;text-decoration:none;flex:none">
+      <span role="img" aria-label="AI Sakhi" style="display:block;flex:none;width:56px;height:48px;border-radius:12px;background-image:url('assets/ai-sakhi-logo.jpeg');background-size:152%;background-position:53% 30%;background-repeat:no-repeat"></span>
+      <span style="display:flex;flex-direction:column;line-height:1">
+        <span style="font:800 19px/1 Poppins,sans-serif;color:#2A1B4A;letter-spacing:.2px">AI Sakhi</span>
+        <span style="font:700 9px/1.4 Nunito,sans-serif;color:#E94D9B;letter-spacing:2px;margin-top:3px">LEARN. LEAD. EMPOWER.</span>
+      </span>
+    </a>
+    <nav class="nv-links" style="margin-left:auto;align-items:center;gap:1px;flex-wrap:nowrap;justify-content:flex-end">
+      <sc-for list="{{ links }}" as="l" hint-placeholder-count="8">
+        <a href="{{ l.href }}" style="{{ l.style }}">{{ l.label }}</a>
+      </sc-for>
+    </nav>
+    <a href="Join.dc.html" class="nv-cta" style="flex:none;text-decoration:none;font:700 13.5px/1 Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,#6E3FF3,#E94D9B);padding:12px 20px;border-radius:99px;box-shadow:0 8px 22px rgba(110,63,243,.34);transition:transform .2s ease" style-hover="transform:translateY(-2px)">Join Free</a>
+    <button class="nv-toggle" onClick="{{ toggle }}" aria-label="Menu" style="align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;border:1px solid rgba(110,63,243,.16);background:#fff;cursor:pointer;flex-direction:column;gap:5px">
+      <span style="width:20px;height:2.4px;border-radius:9px;background:#2A1B4A;display:block"></span>
+      <span style="width:20px;height:2.4px;border-radius:9px;background:#2A1B4A;display:block"></span>
+      <span style="width:20px;height:2.4px;border-radius:9px;background:#2A1B4A;display:block"></span>
+    </button>
+  </div>
+  <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="nv-wrap" style="padding-bottom:18px;display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ links }}" as="l" hint-placeholder-count="6">
+        <a href="{{ l.href }}" style="{{ l.mstyle }}">{{ l.label }}</a>
+      </sc-for>
+      <a href="Join.dc.html" style="text-decoration:none;margin-top:8px;font:700 14px/1 Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,#6E3FF3,#E94D9B);padding:13px 16px;border-radius:12px;text-align:center">Join Free</a>
+    </div>
+  </sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:120},&quot;active&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { navOpen: false };
+  menu = [
+    { l: 'Home', h: 'AI%20Sakhi%20Home.dc.html', k: 'home' },
+    { l: 'About Us', h: 'About.dc.html', k: 'about' },
+    { l: 'Learn AI', h: 'LearnAI.dc.html', k: 'learn' },
+    { l: 'AI Tools', h: 'AITools.dc.html', k: 'tools' },
+    { l: 'AI Ambassador', h: 'AIAmbassador.dc.html', k: 'ambassador' },
+    { l: 'Impact', h: 'Impact.dc.html', k: 'impact' },
+    { l: 'Resources', h: 'Resources.dc.html', k: 'resources' },
+    { l: 'Events', h: 'Events.dc.html', k: 'events' },
+    { l: 'Blog', h: 'Blog.dc.html', k: 'blog' },
+    { l: 'Partners', h: 'Partners.dc.html', k: 'partners' },
+    { l: 'Contact', h: 'Contact.dc.html', k: 'contact' },
+  ];
+  renderVals() {
+    const active = this.props.active || '';
+    const base = 'text-decoration:none;font:600 13px/1 Nunito,sans-serif;padding:7px 8px;border-radius:99px;white-space:nowrap;transition:all .2s ease;';
+    const mbase = 'text-decoration:none;font:600 15px/1 Nunito,sans-serif;padding:12px 14px;border-radius:12px;';
+    return {
+      navOpen: this.state.navOpen,
+      toggle: () => this.setState(s => ({ navOpen: !s.navOpen })),
+      links: this.menu.map(m => ({
+        label: m.l, href: m.h,
+        style: base + (m.k === active ? 'color:#6E3FF3;background:rgba(110,63,243,.10)' : 'color:#4A3D66'),
+        mstyle: mbase + (m.k === active ? 'color:#6E3FF3;background:rgba(110,63,243,.08)' : 'color:#4A3D66'),
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

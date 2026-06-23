@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}body{margin:0}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .secpad{padding:70px 0 80px}
+  .crow{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}@media(max-width:860px){.crow{grid-template-columns:1fr;gap:26px}}
+  input:focus,textarea:focus{outline:none}input::placeholder,textarea::placeholder{color:#9C92B4}
+</style>
+</helmet>
+<div style="font-family:Nunito,sans-serif;color:#2A1B4A;background:#fff">
+  <dc-import name="SiteNav" active="contact" hint-size="100%,74px"></dc-import>
+
+  <section style="position:relative;background:radial-gradient(120% 120% at 50% 0%,#EFE8FF 0%,#FBF7FF 55%,#fff 100%);overflow:hidden;text-align:center;padding:70px 0 0">
+    <div class="wrap" style="max-width:720px">
+      <span style="display:inline-block;font:700 12.5px/1 Nunito,sans-serif;color:#E94D9B;letter-spacing:2px;text-transform:uppercase">We'd Love To Hear From You</span>
+      <h1 style="font:800 clamp(34px,5vw,56px)/1.06 Poppins,sans-serif;letter-spacing:-1px;margin:14px 0 0;color:#2A1B4A">Contact Us</h1>
+      <p style="font:400 clamp(16px,1.7vw,20px)/1.6 Nunito,sans-serif;color:#5B5170;max-width:540px;margin:18px auto 0">Questions, ideas or want to bring AI Sakhi to your community? Reach out — we reply with warmth.</p>
+    </div>
+  </section>
+
+  <section style="background:#fff" class="secpad">
+    <div class="wrap crow">
+      <!-- Form -->
+      <div style="background:#fff;border-radius:26px;padding:32px 30px;box-shadow:0 24px 60px rgba(110,63,243,.14);border:1px solid rgba(110,63,243,.08)">
+        <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:36px 8px">
+            <div style="width:74px;height:74px;border-radius:50%;margin:0 auto;background:linear-gradient(135deg,#1F9E6B,#2D7FF9);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(31,158,107,.3)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></div>
+            <h3 style="font:800 23px/1.2 Poppins,sans-serif;color:#2A1B4A;margin:20px 0 8px">Message sent! &#128156;</h3>
+            <p style="font:600 15px/1.6 Nunito,sans-serif;color:#6B6080;margin:0 auto;max-width:320px">Thank you for writing to AI Sakhi. We'll get back to you very soon.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ submit }}">
+            <h3 style="font:800 21px/1.2 Poppins,sans-serif;color:#2A1B4A;margin:0 0 18px">Send us a message</h3>
+            <div style="display:flex;flex-direction:column;gap:15px">
+              <div>
+                <label style="display:block;font:700 12.5px/1 Nunito,sans-serif;color:#4A3D66;margin-bottom:7px">Name</label>
+                <input value="{{ form.name }}" onChange="{{ onName }}" placeholder="Your name" style="width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #E5DEF7;background:#FBFAFF;font:600 14.5px Nunito,sans-serif;color:#2A1B4A" style-focus="border-color:#6E3FF3;background:#fff">
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px">
+                <div>
+                  <label style="display:block;font:700 12.5px/1 Nunito,sans-serif;color:#4A3D66;margin-bottom:7px">Email</label>
+                  <input value="{{ form.email }}" onChange="{{ onEmail }}" placeholder="you@email.com" style="width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #E5DEF7;background:#FBFAFF;font:600 14.5px Nunito,sans-serif;color:#2A1B4A" style-focus="border-color:#6E3FF3;background:#fff">
+                </div>
+                <div>
+                  <label style="display:block;font:700 12.5px/1 Nunito,sans-serif;color:#4A3D66;margin-bottom:7px">Phone</label>
+                  <input value="{{ form.phone }}" onChange="{{ onPhone }}" placeholder="Optional" style="width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #E5DEF7;background:#FBFAFF;font:600 14.5px Nunito,sans-serif;color:#2A1B4A" style-focus="border-color:#6E3FF3;background:#fff">
+                </div>
+              </div>
+              <div>
+                <label style="display:block;font:700 12.5px/1 Nunito,sans-serif;color:#4A3D66;margin-bottom:7px">Message</label>
+                <textarea value="{{ form.message }}" onChange="{{ onMessage }}" rows="4" placeholder="How can we help?" style="width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #E5DEF7;background:#FBFAFF;font:600 14.5px Nunito,sans-serif;color:#2A1B4A;resize:vertical;font-family:Nunito,sans-serif" style-focus="border-color:#6E3FF3;background:#fff"></textarea>
+              </div>
+              <button type="submit" style="width:100%;border:none;cursor:pointer;font:700 16px/1 Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,#6E3FF3,#E94D9B);padding:16px;border-radius:14px;box-shadow:0 12px 30px rgba(110,63,243,.32);transition:transform .2s ease" style-hover="transform:translateY(-2px)">Send message &rarr;</button>
+            </div>
+          </form>
+        </sc-if>
+      </div>
+
+      <!-- Info -->
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <a href="https://wa.me/910000000000" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1F9E6B,#17B978);border-radius:18px;padding:20px;color:#fff;box-shadow:0 14px 34px rgba(31,158,107,.26)">
+          <span style="width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.18);flex:none;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7s-3.6-3.1-3.7-3.3c-.1-.2-.9-1.2-.9-2.3s.6-1.6.8-1.8c.2-.2.4-.3.6-.3h.4c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .5l-.3.5-.3.3c-.1.1-.3.3-.1.5l.8 1.3c.5.7 1 1 1.4 1.2.3.2.5.1.7-.1l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.5.3.1.3.1.6-.1 1.1Z"></path></svg></span>
+          <span><span style="font:800 16px/1.2 Poppins,sans-serif;display:block">Chat on WhatsApp</span><span style="font:600 13px/1.3 Nunito,sans-serif;opacity:.9">Fastest way to reach a Sakhi</span></span>
+        </a>
+        <a href="/cdn-cgi/l/email-protection#d4b5bda7b5bfbcbd94b5b5bfa7bcadb5fab7bbb9" style="text-decoration:none;display:flex;align-items:center;gap:14px;background:#FBF9FF;border:1px solid rgba(110,63,243,.10);border-radius:18px;padding:20px;color:#2A1B4A">
+          <span style="width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#6E3FF3,#E94D9B);flex:none;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m4 7 8 6 8-6"></path></svg></span>
+          <span><span style="font:800 16px/1.2 Poppins,sans-serif;display:block">Email us</span><span style="font:600 13px/1.3 Nunito,sans-serif;color:#8A7FA6">aisakhi&#64;aakshya&#46;com</span></span>
+        </a>
+        <a href="https://www.aisakhi.co.in" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;gap:14px;background:#FBF9FF;border:1px solid rgba(110,63,243,.10);border-radius:18px;padding:20px;color:#2A1B4A">
+          <span style="width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#2D7FF9,#6E3FF3);flex:none;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"></path></svg></span>
+          <span><span style="font:800 16px/1.2 Poppins,sans-serif;display:block">Visit our website</span><span style="font:600 13px/1.3 Nunito,sans-serif;color:#8A7FA6">www.aisakhi.co.in</span></span>
+        </a>
+        <div style="display:flex;gap:12px;padding:4px 2px">
+          <a href="#" aria-label="Instagram" style="flex:1;height:50px;border-radius:14px;background:#FBF9FF;border:1px solid rgba(110,63,243,.10);display:flex;align-items:center;justify-content:center" style-hover="background:#F4EEFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E94D9B" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17" cy="7" r="1.2" fill="#E94D9B" stroke="none"></circle></svg></a>
+          <a href="#" aria-label="Facebook" style="flex:1;height:50px;border-radius:14px;background:#FBF9FF;border:1px solid rgba(110,63,243,.10);display:flex;align-items:center;justify-content:center" style-hover="background:#F4EEFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2D7FF9"><path d="M14 9V7c0-.6.4-1 1-1h2V3h-3a4 4 0 0 0-4 4v2H8v3h2v9h3v-9h2.5l.5-3Z"></path></svg></a>
+          <a href="#" aria-label="YouTube" style="flex:1;height:50px;border-radius:14px;background:#FBF9FF;border:1px solid rgba(110,63,243,.10);display:flex;align-items:center;justify-content:center" style-hover="background:#F4EEFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="4" stroke="#6E3FF3" stroke-width="2"></rect><path d="M11 9.5v5l4-2.5Z" fill="#6E3FF3"></path></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="wrap" style="padding:0;margin-top:34px">
+      <div style="border-radius:24px;overflow:hidden;border:1px solid rgba(110,63,243,.12);box-shadow:0 18px 46px rgba(110,63,243,.10);position:relative">
+        <iframe title="AI Sakhi location" src="https://www.openstreetmap.org/export/embed.html?bbox=77.05%2C28.40%2C77.35%2C28.70&amp;layer=mapnik&amp;marker=28.55%2C77.20" style="width:100%;height:320px;border:0;display:block;filter:saturate(1.05)"></iframe>
+        <div style="position:absolute;left:18px;top:18px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 10px 26px rgba(0,0,0,.12);display:flex;align-items:center;gap:10px">
+          <span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#6E3FF3,#E94D9B);flex:none;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11Z"></path><circle cx="12" cy="10" r="2.4"></circle></svg></span>
+          <span style="font:700 13px/1.3 Nunito,sans-serif;color:#2A1B4A">Aakshya Foundation<br><span style="color:#8A7FA6;font-weight:600">India</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="SiteFooter" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { form: { name: '', email: '', phone: '', message: '' }, submitted: false };
+  setField(k) { return (e) => { const v = e.target.value; this.setState(s => ({ form: Object.assign({}, s.form, { [k]: v }) })); }; }
+  submit(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const f = this.state.form;
+    if (!f.name.trim() || !f.message.trim()) return;
+    this.setState({ submitted: true });
+  }
+  renderVals() {
+    return {
+      form: this.state.form,
+      onName: this.setField('name'),
+      onEmail: this.setField('email'),
+      onPhone: this.setField('phone'),
+      onMessage: this.setField('message'),
+      submit: (e) => this.submit(e),
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+    };
+  }
+}
+</script>
+</body>
+</html>

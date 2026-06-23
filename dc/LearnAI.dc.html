@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}body{margin:0}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .secpad{padding:80px 0}@media(max-width:760px){.secpad{padding:52px 0}}
+  .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+  .chal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+</style>
+</helmet>
+<div style="font-family:Nunito,sans-serif;color:#2A1B4A;background:#fff">
+  <dc-import name="SiteNav" active="learn" hint-size="100%,74px"></dc-import>
+
+  <!-- Banner -->
+  <section style="position:relative;background:radial-gradient(120% 120% at 50% 0%,#EFE8FF 0%,#FBF7FF 55%,#fff 100%);overflow:hidden;text-align:center" class="secpad">
+    <div class="wrap" style="position:relative;max-width:780px">
+      <span style="display:inline-block;font:700 12.5px/1 Nunito,sans-serif;color:#E94D9B;letter-spacing:2px;text-transform:uppercase">Free Beginner Courses</span>
+      <h1 style="font:800 clamp(34px,5vw,56px)/1.06 Poppins,sans-serif;letter-spacing:-1px;margin:14px 0 0;color:#2A1B4A">Learn AI, one simple<br>lesson at a time</h1>
+      <p style="font:400 clamp(16px,1.7vw,20px)/1.6 Nunito,sans-serif;color:#5B5170;max-width:600px;margin:18px auto 0">Seven beginner-friendly modules. No jargon, no pressure — just short lessons you can finish on your phone, with a certificate at the end.</p>
+      <div style="background:#fff;border:1px solid rgba(110,63,243,.12);border-radius:18px;padding:18px 22px;max-width:440px;margin:30px auto 0;box-shadow:0 14px 36px rgba(110,63,243,.12)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <span style="font:700 13px/1 Nunito,sans-serif;color:#4A3D66">Your progress</span>
+          <span style="font:700 13px/1 Poppins,sans-serif;color:#6E3FF3">{{ progressLabel }}</span>
+        </div>
+        <div style="height:10px;border-radius:99px;background:rgba(110,63,243,.12);overflow:hidden"><div style="{{ progressStyle }}"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Each module includes -->
+  <section style="background:#fff;padding:0 0 8px">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+      <span style="font:700 13px/1 Nunito,sans-serif;color:#8A7FA6;align-self:center;letter-spacing:.5px">Every module includes:</span>
+      <span style="display:inline-flex;align-items:center;gap:8px;background:#F6F1FF;color:#6E3FF3;font:700 13px/1 Nunito,sans-serif;padding:10px 16px;border-radius:99px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E3FF3" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M11 9.5v5l4-2.5Z" fill="#6E3FF3" stroke="none"/></svg>Video</span>
+      <span style="display:inline-flex;align-items:center;gap:8px;background:#F6F1FF;color:#6E3FF3;font:700 13px/1 Nunito,sans-serif;padding:10px 16px;border-radius:99px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E3FF3" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3 2.4V14"/><circle cx="12" cy="17" r=".6" fill="#6E3FF3"/></svg>Quiz</span>
+      <span style="display:inline-flex;align-items:center;gap:8px;background:#F6F1FF;color:#6E3FF3;font:700 13px/1 Nunito,sans-serif;padding:10px 16px;border-radius:99px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E3FF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>PDF</span>
+      <span style="display:inline-flex;align-items:center;gap:8px;background:#F6F1FF;color:#6E3FF3;font:700 13px/1 Nunito,sans-serif;padding:10px 16px;border-radius:99px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E3FF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14l-1.5 7L12 18l4.5 3L15 14"/></svg>Certificate</span>
+    </div>
+  </section>
+
+  <!-- Modules grid -->
+  <section style="background:#fff" class="secpad">
+    <div class="wrap">
+      <div class="mods">
+        <sc-for list="{{ mods }}" as="m" hint-placeholder-count="7">
+          <div style="{{ m.cardStyle }}">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="{{ m.numStyle }}">{{ m.n }}</div>
+              <button onClick="{{ m.toggle }}" style="{{ m.tickStyle }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></button>
+            </div>
+            <h3 style="font:700 19px/1.25 Poppins,sans-serif;color:#2A1B4A;margin:18px 0 7px">{{ m.title }}</h3>
+            <p style="font:600 14px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0 0 18px">{{ m.desc }}</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px">
+              <a href="#" style="{{ m.btnStyle }}">Start lesson &rarr;</a>
+              <span style="font:700 12px/1 Nunito,sans-serif;color:#B6AEC9">{{ m.mins }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly challenge -->
+  <section style="background:linear-gradient(180deg,#F6F2FF,#F0EAFF)" class="secpad">
+    <div class="wrap" style="text-align:center">
+      <span style="display:inline-block;font:700 12.5px/1 Nunito,sans-serif;color:#6E3FF3;letter-spacing:2px;text-transform:uppercase">Practice Makes Confident</span>
+      <h2 style="font:800 clamp(26px,3.6vw,42px)/1.1 Poppins,sans-serif;letter-spacing:-.6px;margin:14px 0 8px;color:#2A1B4A">This Week's AI Challenge</h2>
+      <p style="font:400 16px/1.6 Nunito,sans-serif;color:#5B5170;max-width:520px;margin:0 auto 36px">Tiny tasks that turn what you learn into a daily habit. Try one today!</p>
+      <div class="chal">
+        <div style="background:#fff;border-radius:22px;padding:30px 26px;text-align:left;box-shadow:0 16px 40px rgba(110,63,243,.10);border:1px solid rgba(110,63,243,.08)">
+          <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#2D7FF9,#6E3FF3);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path><circle cx="12" cy="12" r="9"></circle></svg></div>
+          <h3 style="font:700 18px/1.3 Poppins,sans-serif;color:#2A1B4A;margin:18px 0 7px">Plan a meal</h3>
+          <p style="font:600 14.5px/1.55 Nunito,sans-serif;color:#8A7FA6;margin:0">Ask AI to plan a healthy, budget-friendly dinner for your family using what's in your kitchen.</p>
+        </div>
+        <div style="background:#fff;border-radius:22px;padding:30px 26px;text-align:left;box-shadow:0 16px 40px rgba(110,63,243,.10);border:1px solid rgba(110,63,243,.08)">
+          <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#E94D9B,#6E3FF3);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7-4.6-7-9.6A4.4 4.4 0 0 1 12 8a4.4 4.4 0 0 1 7 3.4C19 16.4 12 21 12 21Z"></path></svg></div>
+          <h3 style="font:700 18px/1.3 Poppins,sans-serif;color:#2A1B4A;margin:18px 0 7px">Write a birthday message</h3>
+          <p style="font:600 14.5px/1.55 Nunito,sans-serif;color:#8A7FA6;margin:0">Ask AI to write a warm, personal birthday message for someone you love — then make it your own.</p>
+        </div>
+        <div style="background:#fff;border-radius:22px;padding:30px 26px;text-align:left;box-shadow:0 16px 40px rgba(110,63,243,.10);border:1px solid rgba(110,63,243,.08)">
+          <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#1F9E6B,#2D7FF9);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"></path><path d="M8 12h8M8 16h5"></path></svg></div>
+          <h3 style="font:700 18px/1.3 Poppins,sans-serif;color:#2A1B4A;margin:18px 0 7px">Create a study plan</h3>
+          <p style="font:600 14.5px/1.55 Nunito,sans-serif;color:#8A7FA6;margin:0">Ask AI to build a simple weekly study plan for yourself or your child, around your real schedule.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="SiteFooter" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { done: {} };
+  modules = [
+    { n: '01', title: 'What is AI?', desc: 'The big idea in plain words — and why it already lives in your phone.', mins: '8 min', c: '#2D7FF9' },
+    { n: '02', title: 'AI in Daily Life', desc: 'Maps, voice typing, translation, recommendations — spot the AI around you.', mins: '10 min', c: '#6E3FF3' },
+    { n: '03', title: 'Using ChatGPT', desc: 'Your first real conversation with AI: asking, refining and trusting the answers.', mins: '12 min', c: '#9B4BD6' },
+    { n: '04', title: 'AI for Education', desc: 'Study plans, explanations and quizzes — for you or for your children.', mins: '11 min', c: '#E94D9B' },
+    { n: '05', title: 'AI for Business', desc: 'Captions, replies, posters and pricing help for your shop or side income.', mins: '12 min', c: '#1F9E6B' },
+    { n: '06', title: 'AI for Creativity', desc: 'Make images, greetings and simple designs — no design skills needed.', mins: '10 min', c: '#F0735B' },
+    { n: '07', title: 'AI Safety', desc: 'Stay private, spot mistakes and use AI honestly and responsibly.', mins: '9 min', c: '#2D7FF9' },
+  ];
+  renderVals() {
+    const done = this.state.done;
+    const count = Object.values(done).filter(Boolean).length;
+    const pct = Math.round((count / this.modules.length) * 100);
+    return {
+      progressLabel: count + ' of ' + this.modules.length + ' lessons',
+      progressStyle: `height:100%;width:${pct}%;border-radius:99px;background:linear-gradient(90deg,#6E3FF3,#E94D9B);transition:width .5s ease`,
+      mods: this.modules.map((m, i) => {
+        const isDone = !!done[i];
+        return {
+          n: m.n, title: m.title, desc: m.desc, mins: m.mins,
+          toggle: () => this.setState(s => ({ done: Object.assign({}, s.done, { [i]: !s.done[i] }) })),
+          cardStyle: `display:flex;flex-direction:column;border-radius:22px;padding:26px 24px;background:${isDone ? 'linear-gradient(180deg,#F3FBF6,#FBFDFC)' : '#FBF9FF'};border:1.5px solid ${isDone ? 'rgba(31,158,107,.35)' : 'rgba(110,63,243,.10)'};transition:all .25s ease`,
+          numStyle: `width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:800 20px/1 Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,${m.c},#6E3FF3)`,
+          tickStyle: `width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;border:2px solid ${isDone ? '#1F9E6B' : 'rgba(110,63,243,.22)'};background:${isDone ? '#1F9E6B' : '#fff'};color:${isDone ? '#fff' : 'rgba(110,63,243,.3)'};transition:all .25s ease`,
+          btnStyle: 'text-decoration:none;font:700 13.5px/1 Poppins,sans-serif;color:#6E3FF3;background:#fff;border:1.5px solid rgba(110,63,243,.24);padding:11px 16px;border-radius:99px',
+        };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

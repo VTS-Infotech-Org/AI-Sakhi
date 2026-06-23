@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}body{margin:0}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .secpad{padding:80px 0}@media(max-width:760px){.secpad{padding:52px 0}}
+  .wrap.secpad{padding-left:24px;padding-right:24px}
+  .herorow{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}@media(max-width:880px){.herorow{grid-template-columns:1fr;gap:34px}}
+  .formrow{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:start}@media(max-width:880px){.formrow{grid-template-columns:1fr;gap:32px}}
+  input:focus,textarea:focus{outline:none}input::placeholder,textarea::placeholder{color:#9C92B4}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+</style>
+</helmet>
+<div style="font-family:Nunito,sans-serif;color:#2A1B4A;background:#fff">
+  <dc-import name="SiteNav" active="ambassador" hint-size="100%,74px"></dc-import>
+
+  <!-- Hero -->
+  <section style="position:relative;background:linear-gradient(135deg,#6E3FF3 0%,#9B4BD6 48%,#E94D9B 100%);overflow:hidden">
+    <div style="position:absolute;top:-100px;right:-70px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(45,127,249,.45),transparent 66%)"></div>
+    <div class="wrap herorow secpad" style="position:relative">
+      <div style="color:#fff">
+        <span style="display:inline-block;font:700 12.5px/1 Nunito,sans-serif;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:9px 15px;border-radius:99px;letter-spacing:1px;text-transform:uppercase">Flagship Programme</span>
+        <h1 style="font:800 clamp(34px,5.2vw,60px)/1.04 Poppins,sans-serif;letter-spacing:-1px;margin:20px 0 0;color:#fff">Become an<br>AI Ambassador</h1>
+        <p style="font:400 clamp(16px,1.7vw,20px)/1.6 Nunito,sans-serif;color:rgba(255,255,255,.92);max-width:460px;margin:18px 0 0">Lead change in your community. Train other women, build a local AI circle, and grow into a recognised leader of the AI Sakhi movement.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px">
+          <a href="#apply" style="text-decoration:none;font:700 15.5px/1 Poppins,sans-serif;color:#6E3FF3;background:#fff;padding:16px 28px;border-radius:99px;box-shadow:0 14px 34px rgba(0,0,0,.18)">Apply now &rarr;</a>
+          <a href="#how" style="text-decoration:none;font:700 15.5px/1 Poppins,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.5);padding:16px 26px;border-radius:99px">How it works</a>
+        </div>
+      </div>
+      <div style="position:relative;display:flex;justify-content:center">
+        <div style="position:relative;width:min(440px,100%);aspect-ratio:1/1.04;border-radius:30px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.3);border:6px solid rgba(255,255,255,.35)">
+          <img src="https://images.unsplash.com/flagged/photo-1577604981316-298e453a19dd?fm=jpg&q=78&w=900&auto=format&fit=crop" alt="Women in a community" style="width:100%;height:100%;object-fit:cover;object-position:center 30%">
+        </div>
+        <div style="position:absolute;left:-10px;bottom:26px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 18px 44px rgba(0,0,0,.2);animation:floaty 4.6s ease-in-out infinite">
+          <span style="font:800 26px/1 Poppins,sans-serif;background:linear-gradient(120deg,#6E3FF3,#E94D9B);-webkit-background-clip:text;background-clip:text;color:transparent">340+</span>
+          <div style="font:700 12px/1.3 Nunito,sans-serif;color:#5B5170;margin-top:3px">Ambassadors leading</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who is -->
+  <section style="background:#fff" class="secpad">
+    <div class="wrap" style="text-align:center;max-width:760px">
+      <span style="display:inline-block;font:700 12.5px/1 Nunito,sans-serif;color:#E94D9B;letter-spacing:2px;text-transform:uppercase">The Heart of the Movement</span>
+      <h2 style="font:800 clamp(26px,3.6vw,42px)/1.15 Poppins,sans-serif;letter-spacing:-.6px;margin:14px 0 0;color:#2A1B4A">Who is an AI Ambassador?</h2>
+      <p style="font:400 clamp(17px,1.8vw,21px)/1.6 Nunito,sans-serif;color:#5B5170;margin:18px auto 0">An AI Ambassador is a woman trained by AI Sakhi who <strong style="color:#6E3FF3">teaches others</strong> — a trusted <em>Sakhi</em> who turns her own learning into confidence for the women around her.</p>
+    </div>
+  </section>
+
+  <!-- Responsibilities -->
+  <section id="how" style="background:linear-gradient(180deg,#FBF7FF,#F4EEFF)" class="secpad">
+    <div class="wrap">
+      <div style="text-align:center;margin-bottom:40px">
+        <span style="display:inline-block;font:700 12.5px/1 Nunito,sans-serif;color:#6E3FF3;letter-spacing:2px;text-transform:uppercase">Your Role</span>
+        <h2 style="font:800 clamp(26px,3.6vw,42px)/1.1 Poppins,sans-serif;letter-spacing:-.6px;margin:14px 0 0;color:#2A1B4A">Responsibilities</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
+        <div style="background:#fff;border-radius:22px;padding:28px 24px;border:1px solid rgba(110,63,243,.10)">
+          <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#2D7FF9,#6E3FF3);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v11H7l-4 4Z"></path><path d="M7 9h10M7 12h6"></path></svg></div>
+          <h3 style="font:700 18px/1.25 Poppins,sans-serif;color:#2A1B4A;margin:18px 0 7px">Conduct sessions</h3>
+          <p style="font:600 14px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0">Run simple, welcoming AI sessions in your area — online or in person.</p>
+        </div>
+        <div style="background:#fff;border-radius:22px;padding:28px 24px;border:1px solid rgba(110,63,243,.10)">
+          <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#1F9E6B,#2D7FF9);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"></path><path d="M16 11l2 2 4-4"></path></svg></div>
+          <h3 style="font:700 18px/1.25 Poppins,sans-serif;color:#2A1B4A;margin:18px 0 7px">Support learners</h3>
+          <p style="font:600 14px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0">Answer questions and cheer women on as they take their first steps.</p>
+        </div>
+        <div style="background:#fff;border-radius:22px;padding:28px 24px;border:1px solid rgba(110,63,243,.10)">
+          <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#E94D9B,#6E3FF3);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 6.5-7 9-4-2.5-7-5-7-9V6Z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+          <h3 style="font:700 18px/1.25 Poppins,sans-serif;color:#2A1B4A;margin:18px 0 7px">Promote safe AI</h3>
+          <p style="font:600 14px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0">Champion private, honest and responsible use of AI in every session.</p>
+        </div>
+        <div style="background:#fff;border-radius:22px;padding:28px 24px;border:1px solid rgba(110,63,243,.10)">
+          <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#9B4BD6,#E94D9B);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"></path></svg></div>
+          <h3 style="font:700 18px/1.25 Poppins,sans-serif;color:#2A1B4A;margin:18px 0 7px">Build community</h3>
+          <p style="font:600 14px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0">Grow a local AI circle that keeps learning and lifting each other.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits + Journey -->
+  <section style="background:#fff" class="secpad">
+    <div class="wrap">
+      <div style="text-align:center;margin-bottom:38px">
+        <span style="display:inline-block;font:700 12.5px/1 Nunito,sans-serif;color:#E94D9B;letter-spacing:2px;text-transform:uppercase">What You Gain</span>
+        <h2 style="font:800 clamp(26px,3.6vw,42px)/1.1 Poppins,sans-serif;letter-spacing:-.6px;margin:14px 0 0;color:#2A1B4A">Benefits of Becoming an Ambassador</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
+        <div style="background:#FBF9FF;border:1px solid rgba(110,63,243,.10);border-radius:18px;padding:22px;display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#6E3FF3,#E94D9B);flex:none;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14l-1.5 7L12 18l4.5 3L15 14"/></svg></span><span style="font:700 14.5px/1.3 Poppins,sans-serif;color:#2A1B4A">Certificate</span></div>
+        <div style="background:#FBF9FF;border:1px solid rgba(110,63,243,.10);border-radius:18px;padding:22px;display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2D7FF9,#6E3FF3);flex:none;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9Z"/></svg></span><span style="font:700 14.5px/1.3 Poppins,sans-serif;color:#2A1B4A">Recognition</span></div>
+        <div style="background:#FBF9FF;border:1px solid rgba(110,63,243,.10);border-radius:18px;padding:22px;display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#1F9E6B,#2D7FF9);flex:none;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 6a3 3 0 0 1 0 6"/></svg></span><span style="font:700 14.5px/1.3 Poppins,sans-serif;color:#2A1B4A">Networking</span></div>
+        <div style="background:#FBF9FF;border:1px solid rgba(110,63,243,.10);border-radius:18px;padding:22px;display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#9B4BD6,#E94D9B);flex:none;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9Z"/></svg></span><span style="font:700 14.5px/1.3 Poppins,sans-serif;color:#2A1B4A">Leadership</span></div>
+        <div style="background:#FBF9FF;border:1px solid rgba(110,63,243,.10);border-radius:18px;padding:22px;display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#E94D9B,#6E3FF3);flex:none;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.6.6-1 1.4-1 2.5H9c0-1.1-.4-1.9-1-2.5A6 6 0 0 1 12 3Z"/></svg></span><span style="font:700 14.5px/1.3 Poppins,sans-serif;color:#2A1B4A">Advanced AI Training</span></div>
+        <div style="background:#FBF9FF;border:1px solid rgba(110,63,243,.10);border-radius:18px;padding:22px;display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2D7FF9,#1F9E6B);flex:none;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span><span style="font:700 14.5px/1.3 Poppins,sans-serif;color:#2A1B4A">Volunteer Credits</span></div>
+      </div>
+
+      <div style="margin-top:60px;text-align:center">
+        <span style="display:inline-block;font:700 12.5px/1 Nunito,sans-serif;color:#6E3FF3;letter-spacing:2px;text-transform:uppercase">The Path</span>
+        <h2 style="font:800 clamp(24px,3.2vw,36px)/1.1 Poppins,sans-serif;letter-spacing:-.5px;margin:12px 0 34px;color:#2A1B4A">Your Ambassador Journey</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px">
+        <div style="text-align:center"><div style="width:70px;height:70px;border-radius:50%;margin:0 auto;background:linear-gradient(135deg,#2D7FF9,#6E3FF3);color:#fff;font:800 26px/1 Poppins,sans-serif;display:flex;align-items:center;justify-content:center">1</div><h3 style="font:700 18px/1.2 Poppins,sans-serif;color:#2A1B4A;margin:16px 0 6px">Learn</h3><p style="font:600 13.5px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0">Finish the beginner modules at your own pace.</p></div>
+        <div style="text-align:center"><div style="width:70px;height:70px;border-radius:50%;margin:0 auto;background:linear-gradient(135deg,#6E3FF3,#9B4BD6);color:#fff;font:800 26px/1 Poppins,sans-serif;display:flex;align-items:center;justify-content:center">2</div><h3 style="font:700 18px/1.2 Poppins,sans-serif;color:#2A1B4A;margin:16px 0 6px">Train</h3><p style="font:600 13.5px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0">Join Ambassador training and advanced sessions.</p></div>
+        <div style="text-align:center"><div style="width:70px;height:70px;border-radius:50%;margin:0 auto;background:linear-gradient(135deg,#9B4BD6,#E94D9B);color:#fff;font:800 26px/1 Poppins,sans-serif;display:flex;align-items:center;justify-content:center">3</div><h3 style="font:700 18px/1.2 Poppins,sans-serif;color:#2A1B4A;margin:16px 0 6px">Lead</h3><p style="font:600 13.5px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0">Run your own sessions for women near you.</p></div>
+        <div style="text-align:center"><div style="width:70px;height:70px;border-radius:50%;margin:0 auto;background:linear-gradient(135deg,#E94D9B,#6E3FF3);color:#fff;font:800 26px/1 Poppins,sans-serif;display:flex;align-items:center;justify-content:center">4</div><h3 style="font:700 18px/1.2 Poppins,sans-serif;color:#2A1B4A;margin:16px 0 6px">Mentor</h3><p style="font:600 13.5px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0">Guide new Ambassadors and grow the circle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application form -->
+  <section id="apply" style="background:linear-gradient(180deg,#F4EEFF,#F0EAFF)" class="secpad">
+    <div class="wrap formrow">
+      <div>
+        <span style="display:inline-block;font:700 12.5px/1 Nunito,sans-serif;color:#E94D9B;letter-spacing:2px;text-transform:uppercase">Take the First Step</span>
+        <h2 style="font:800 clamp(26px,3.6vw,42px)/1.12 Poppins,sans-serif;letter-spacing:-.6px;margin:14px 0 0;color:#2A1B4A">Apply to become<br>an Ambassador</h2>
+        <p style="font:400 16.5px/1.65 Nunito,sans-serif;color:#5B5170;max-width:420px;margin:18px 0 0">It's completely free and no prior AI knowledge is required. Fill in your details and our team will reach out with the next steps.</p>
+        <div style="display:flex;align-items:center;gap:13px;margin-top:26px;background:#fff;border-radius:16px;padding:16px 18px;border:1px solid rgba(110,63,243,.10);max-width:400px">
+          <span style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1F9E6B,#2D7FF9);flex:none;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></span>
+          <span style="font:600 14px/1.45 Nunito,sans-serif;color:#4A3D66">Over <strong style="color:#6E3FF3">340 women</strong> are already leading as Ambassadors across 47 cities.</span>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:28px;padding:34px 32px;box-shadow:0 26px 64px rgba(110,63,243,.16);border:1px solid rgba(110,63,243,.08)">
+        <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:30px 8px">
+            <div style="width:76px;height:76px;border-radius:50%;margin:0 auto;background:linear-gradient(135deg,#1F9E6B,#2D7FF9);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(31,158,107,.3)"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></div>
+            <h3 style="font:800 24px/1.2 Poppins,sans-serif;color:#2A1B4A;margin:22px 0 8px">You're in, Sakhi! &#127881;</h3>
+            <p style="font:600 15px/1.6 Nunito,sans-serif;color:#6B6080;margin:0 auto;max-width:340px">Thank you for applying to the AI Ambassador Programme. Our team will reach out on your phone with the next steps.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ submit }}">
+            <h3 style="font:800 21px/1.2 Poppins,sans-serif;color:#2A1B4A;margin:0 0 18px">Ambassador application</h3>
+            <div style="display:flex;flex-direction:column;gap:15px">
+              <div>
+                <label style="display:block;font:700 12.5px/1 Nunito,sans-serif;color:#4A3D66;margin-bottom:7px">Full Name</label>
+                <input value="{{ form.name }}" onChange="{{ onName }}" placeholder="e.g. Anjali Verma" style="width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #E5DEF7;background:#FBFAFF;font:600 14.5px Nunito,sans-serif;color:#2A1B4A" style-focus="border-color:#6E3FF3;background:#fff">
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px">
+                <div>
+                  <label style="display:block;font:700 12.5px/1 Nunito,sans-serif;color:#4A3D66;margin-bottom:7px">Location</label>
+                  <input value="{{ form.location }}" onChange="{{ onLocation }}" placeholder="City / Village" style="width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #E5DEF7;background:#FBFAFF;font:600 14.5px Nunito,sans-serif;color:#2A1B4A" style-focus="border-color:#6E3FF3;background:#fff">
+                </div>
+                <div>
+                  <label style="display:block;font:700 12.5px/1 Nunito,sans-serif;color:#4A3D66;margin-bottom:7px">Phone</label>
+                  <input value="{{ form.phone }}" onChange="{{ onPhone }}" placeholder="10-digit number" style="width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #E5DEF7;background:#FBFAFF;font:600 14.5px Nunito,sans-serif;color:#2A1B4A" style-focus="border-color:#6E3FF3;background:#fff">
+                </div>
+              </div>
+              <div>
+                <label style="display:block;font:700 12.5px/1 Nunito,sans-serif;color:#4A3D66;margin-bottom:7px">Occupation</label>
+                <input value="{{ form.occupation }}" onChange="{{ onOccupation }}" placeholder="e.g. Student, Homemaker, Teacher" style="width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #E5DEF7;background:#FBFAFF;font:600 14.5px Nunito,sans-serif;color:#2A1B4A" style-focus="border-color:#6E3FF3;background:#fff">
+              </div>
+              <div>
+                <label style="display:block;font:700 12.5px/1 Nunito,sans-serif;color:#4A3D66;margin-bottom:7px">Why do you want to become an Ambassador?</label>
+                <textarea value="{{ form.why }}" onChange="{{ onWhy }}" rows="3" placeholder="Tell us in a sentence or two…" style="width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #E5DEF7;background:#FBFAFF;font:600 14.5px Nunito,sans-serif;color:#2A1B4A;resize:vertical;font-family:Nunito,sans-serif" style-focus="border-color:#6E3FF3;background:#fff"></textarea>
+              </div>
+              <button type="submit" style="margin-top:4px;width:100%;border:none;cursor:pointer;font:700 16px/1 Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,#6E3FF3,#E94D9B);padding:16px;border-radius:14px;box-shadow:0 12px 30px rgba(110,63,243,.32);transition:transform .2s ease" style-hover="transform:translateY(-2px)">Submit application &rarr;</button>
+            </div>
+          </form>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="SiteFooter" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { form: { name: '', location: '', phone: '', occupation: '', why: '' }, submitted: false };
+  setField(k) { return (e) => { const v = e.target.value; this.setState(s => ({ form: Object.assign({}, s.form, { [k]: v }) })); }; }
+  submit(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const f = this.state.form;
+    if (!f.name.trim() || !f.phone.trim()) return;
+    this.setState({ submitted: true });
+  }
+  renderVals() {
+    return {
+      form: this.state.form,
+      onName: this.setField('name'),
+      onLocation: this.setField('location'),
+      onPhone: this.setField('phone'),
+      onOccupation: this.setField('occupation'),
+      onWhy: this.setField('why'),
+      submit: (e) => this.submit(e),
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}body{margin:0}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .secpad{padding:84px 0}@media(max-width:760px){.secpad{padding:54px 0}}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:760px){.g2{grid-template-columns:1fr}}
+  .why{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}@media(max-width:820px){.why{grid-template-columns:1fr;gap:32px}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  input:focus{outline:none}
+</style>
+</helmet>
+<div style="font-family:Nunito,sans-serif;color:#2A1B4A;background:#fff">
+  <dc-import name="SiteNav" active="about" hint-size="100%,74px"></dc-import>
+
+  <!-- Banner -->
+  <section style="position:relative;background:radial-gradient(120% 120% at 50% 0%,#F0EAFF 0%,#FBF7FF 55%,#fff 100%);overflow:hidden;text-align:center" class="secpad">
+    <div style="position:absolute;top:-80px;right:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(233,77,155,.14),transparent 70%)"></div>
+    <div class="wrap" style="position:relative">
+      <span style="display:inline-block;font:700 12.5px/1 Nunito,sans-serif;color:#E94D9B;letter-spacing:2px;text-transform:uppercase">Our Story</span>
+      <h1 style="font:800 clamp(34px,5vw,58px)/1.05 Poppins,sans-serif;letter-spacing:-1px;margin:14px 0 0;color:#2A1B4A">About AI Sakhi</h1>
+      <p style="font:400 clamp(17px,1.8vw,21px)/1.6 Nunito,sans-serif;color:#5B5170;max-width:620px;margin:18px auto 0">A movement to make Artificial Intelligence simple, friendly and accessible for <strong style="color:#6E3FF3">every woman</strong>.</p>
+    </div>
+  </section>
+
+  <!-- Mission + Vision -->
+  <section style="background:#fff" class="secpad">
+    <div class="wrap g2">
+      <div style="border-radius:26px;padding:40px 34px;background:linear-gradient(160deg,#6E3FF3,#9B4BD6);color:#fff;position:relative;overflow:hidden;box-shadow:0 24px 56px rgba(110,63,243,.26)">
+        <div style="position:absolute;top:-50px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)"></div>
+        <div style="width:54px;height:54px;border-radius:15px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="1" fill="#fff"></circle></svg></div>
+        <h2 style="font:800 26px/1.2 Poppins,sans-serif;margin:22px 0 10px;color:#fff">Our Mission</h2>
+        <p style="font:600 16.5px/1.6 Nunito,sans-serif;color:rgba(255,255,255,.92);margin:0">To make AI simple, practical and accessible — so that every woman, whatever her background, can learn it, use it and benefit from it through her own smartphone.</p>
+      </div>
+      <div style="border-radius:26px;padding:40px 34px;background:#FBF9FF;border:1px solid rgba(110,63,243,.12)">
+        <div style="width:54px;height:54px;border-radius:15px;background:linear-gradient(135deg,#E94D9B,#6E3FF3);display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
+        <h2 style="font:800 26px/1.2 Poppins,sans-serif;margin:22px 0 10px;color:#2A1B4A">Our Vision</h2>
+        <p style="font:600 16.5px/1.6 Nunito,sans-serif;color:#5B5170;margin:0">A future where every woman can confidently use AI — to grow in her studies, career and business, and to lift the women around her as she rises.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why we started -->
+  <section style="background:linear-gradient(180deg,#FBF7FF,#F4EEFF)" class="secpad">
+    <div class="wrap why">
+      <div style="position:relative">
+        <div style="background:#fff;border-radius:26px;padding:34px;box-shadow:0 24px 60px rgba(110,63,243,.16);border:1px solid rgba(110,63,243,.08)">
+          <div style="display:flex;align-items:center;gap:16px">
+            <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#6E3FF3,#E94D9B);display:flex;align-items:center;justify-content:center;font:800 26px/1 Poppins,sans-serif;color:#fff;flex:none">IG</div>
+            <div>
+              <div style="font:800 19px/1.2 Poppins,sans-serif;color:#2A1B4A">Ishitha Gupta</div>
+              <div style="font:700 13px/1.3 Nunito,sans-serif;color:#E94D9B;margin-top:3px">Founder, AI Sakhi</div>
+            </div>
+          </div>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="rgba(110,63,243,.16)" style="margin:22px 0 -6px"><path d="M7 7h5v5c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3H7Zm9 0h-1v5c0 3 2 5 5 5v-2c-1.7 0-3-1.3-3-3h3V7Z"></path></svg>
+          <p style="font:600 17px/1.65 Nunito,sans-serif;color:#4A3D66;margin:0">&ldquo;I kept meeting brilliant women — mothers, students, shopkeepers, teachers — who felt that technology, and especially AI, was not meant for them. It is. AI Sakhi exists so that no woman is left behind simply because no one sat beside her and said: you can do this, and I will show you how.&rdquo;</p>
+        </div>
+        <div style="position:absolute;right:-12px;bottom:-14px;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 14px 34px rgba(110,63,243,.16);font:700 13px/1.3 Nunito,sans-serif;color:#6E3FF3;animation:floaty 4.6s ease-in-out infinite">A Sakhi for every woman</div>
+      </div>
+      <div>
+        <span style="display:inline-block;font:700 12.5px/1 Nunito,sans-serif;color:#6E3FF3;letter-spacing:2px;text-transform:uppercase">Why We Started</span>
+        <h2 style="font:800 clamp(26px,3.4vw,40px)/1.15 Poppins,sans-serif;letter-spacing:-.6px;margin:14px 0 0;color:#2A1B4A">A friend who teaches, not a course that lectures</h2>
+        <p style="font:400 16.5px/1.7 Nunito,sans-serif;color:#5B5170;margin:18px 0 0">The word <em>Sakhi</em> means a trusted woman friend. We started AI Sakhi because the AI revolution was leaving everyday women behind — not for lack of ability, but for lack of someone patient to begin with them.</p>
+        <p style="font:400 16.5px/1.7 Nunito,sans-serif;color:#5B5170;margin:14px 0 0">So we built learning that fits in a palm: short lessons, real examples from daily life, and a community that grows one woman teaching the next.</p>
+        <div style="display:flex;gap:26px;margin-top:26px;flex-wrap:wrap">
+          <div><div style="font:800 30px/1 Poppins,sans-serif;color:#6E3FF3">5,200+</div><div style="font:700 13px/1.3 Nunito,sans-serif;color:#8A7FA6;margin-top:5px">Women trained</div></div>
+          <div><div style="font:800 30px/1 Poppins,sans-serif;color:#E94D9B">47</div><div style="font:700 13px/1.3 Nunito,sans-serif;color:#8A7FA6;margin-top:5px">Cities reached</div></div>
+          <div><div style="font:800 30px/1 Poppins,sans-serif;color:#2D7FF9">100%</div><div style="font:700 13px/1.3 Nunito,sans-serif;color:#8A7FA6;margin-top:5px">Free to begin</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section style="background:#fff" class="secpad">
+    <div class="wrap" style="text-align:center">
+      <span style="display:inline-block;font:700 12.5px/1 Nunito,sans-serif;color:#E94D9B;letter-spacing:2px;text-transform:uppercase">What Guides Us</span>
+      <h2 style="font:800 clamp(26px,3.6vw,42px)/1.1 Poppins,sans-serif;letter-spacing:-.6px;margin:14px 0 38px;color:#2A1B4A">Our Values</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;text-align:left">
+        <div style="border-radius:22px;padding:28px 24px;background:#FBF9FF;border:1px solid rgba(110,63,243,.10)">
+          <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#2D7FF9,#6E3FF3);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"></path><path d="M16 6a3 3 0 0 1 0 6M21 20c0-2.4-1.6-4.2-4-4.8"></path></svg></div>
+          <h3 style="font:700 19px/1.2 Poppins,sans-serif;color:#2A1B4A;margin:18px 0 7px">Inclusion</h3>
+          <p style="font:600 14px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0">Every woman belongs here — every age, language and background.</p>
+        </div>
+        <div style="border-radius:22px;padding:28px 24px;background:#FBF9FF;border:1px solid rgba(110,63,243,.10)">
+          <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#1F9E6B,#2D7FF9);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.6.6-1 1.4-1 2.5H9c0-1.1-.4-1.9-1-2.5A6 6 0 0 1 12 3Z"></path></svg></div>
+          <h3 style="font:700 19px/1.2 Poppins,sans-serif;color:#2A1B4A;margin:18px 0 7px">Innovation</h3>
+          <p style="font:600 14px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0">We teach the newest tools in the simplest possible way.</p>
+        </div>
+        <div style="border-radius:22px;padding:28px 24px;background:#FBF9FF;border:1px solid rgba(110,63,243,.10)">
+          <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#E94D9B,#6E3FF3);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7-4.6-7-9.6A4.4 4.4 0 0 1 12 8a4.4 4.4 0 0 1 7 3.4C19 16.4 12 21 12 21Z"></path></svg></div>
+          <h3 style="font:700 19px/1.2 Poppins,sans-serif;color:#2A1B4A;margin:18px 0 7px">Empowerment</h3>
+          <p style="font:600 14px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0">Skills that translate into real income, voice and confidence.</p>
+        </div>
+        <div style="border-radius:22px;padding:28px 24px;background:#FBF9FF;border:1px solid rgba(110,63,243,.10)">
+          <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#9B4BD6,#E94D9B);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9Z"></path></svg></div>
+          <h3 style="font:700 19px/1.2 Poppins,sans-serif;color:#2A1B4A;margin:18px 0 7px">Leadership</h3>
+          <p style="font:600 14px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0">Every learner can become a teacher and an Ambassador.</p>
+        </div>
+        <div style="border-radius:22px;padding:28px 24px;background:#FBF9FF;border:1px solid rgba(110,63,243,.10)">
+          <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#2D7FF9,#1F9E6B);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 6.5-7 9-4-2.5-7-5-7-9V6Z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+          <h3 style="font:700 19px/1.2 Poppins,sans-serif;color:#2A1B4A;margin:18px 0 7px">Ethical AI</h3>
+          <p style="font:600 14px/1.5 Nunito,sans-serif;color:#8A7FA6;margin:0">Safe, honest and responsible use of AI, always.</p>
+        </div>
+      </div>
+      <div style="margin-top:46px">
+        <a href="AIAmbassador.dc.html" style="text-decoration:none;font:700 15.5px/1 Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,#6E3FF3,#E94D9B);padding:16px 30px;border-radius:99px;box-shadow:0 12px 30px rgba(110,63,243,.3);display:inline-block">Join the movement &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="SiteFooter" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+</body>
+</html>
